@@ -1,1 +1,3 @@
-# Creating a configurable parameter
+## Creating a configurable parameter
+
+## Using a configurable paramter
