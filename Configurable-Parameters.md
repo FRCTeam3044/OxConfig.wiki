@@ -1,7 +1,26 @@
-# Configurable Parameters
+Configurable Parameters are parameters that are linked to keys in the config.yml file. You can edit them either by editing the config.yml file directly and reloading, or using the graphical editor (coming soon).
 
-Configurable Parameters are parameters that
+If you have a group of configurable parameters, consider a [Configurable Class](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Classes) instead.
 
 ## Creating a configurable parameter
+Configurable params are created like this:
+
+```java
+ConfigurableParameter<Type> = new ConfigurableParameter<Type>(defaultValue,
+key /* The yaml key, supports nesting with / (e.g. "drive/rotation/maxSpeed") */
+simRealSpecific /* Optional, whether the value should be part of sim/real sub categories (true), or if it is universal (false) (defaults to false) */
+```
 
 ## Using a configurable paramter
+To use a configurable parameter, simply call `param.get()`. This will retrieve the value of the parameter. This will **not** retrieve the latest value from the config file, only the value from the most recent reload. You will have to call reload manually or use the graphical editor (coming soon).
+
+## Full example
+
+```java
+// Declaration
+ConfigurableParameter<Double> speedLimit = new ConfigurableParameter<Double>(5, "drive/speedLimit");
+
+//...
+// Usage
+speed = Math.min(speedLimit,get(), speed)
+```
