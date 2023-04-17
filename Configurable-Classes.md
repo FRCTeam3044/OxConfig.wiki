@@ -33,6 +33,8 @@ The `ConfigurablePIDController` class extends WPILib PIDControllers, meaning the
 The `ConfigurableSparkPIDController` class takes in a SparkMaxPIDController, and will maintain its values automatically. You can continue to use the regular SparkMaxPIDController like you would normally after passing it into the configurable class.
 
 ## Making your own configurable class
+OxConfig provides an interface for creating a custom configurable class.
+
 ### Creating the class
 
 ### Registering the class
