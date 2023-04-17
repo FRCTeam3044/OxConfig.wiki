@@ -1,4 +1,3 @@
-# Configurable Classes
 Configurable classes is a very useful feature of OxConfig. It allows for any class to able to be sent as a controller to the Tuner. This allows for these classes to be easily tuned in real-time.
 ## Pre-made configurable Classes
 
