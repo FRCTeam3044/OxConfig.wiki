@@ -53,9 +53,14 @@ kpParam = new ConfigurableClassParam<Type>(
 myClass, // The class it belongs too, most of the time you should pass in "this"
 kp, // The default value of the parameter
 consumer, // Setter method of the parameter (e.g. controller::setP, exists because of things like SparkPIDControllers where you can't override the parameter directly. If you don't need a setter method and just want to use param.get(), pass in an empty callback (e.g. "t -> {}")
-key, // The key of the parameter. This will be put under the class's key itself (in this case it could be "motors/leftController/P"
-prettyName // Optional, the display name of the parameter. Will default to the most nested value in the key.
+key, // The key of the parameter. This will be put under the class's key itself (To be stored in "motors/leftController/P", you only have to pass in "P" here as the class key is "motors/leftController"
+prettyName // Optional, the display name of the parameter. Will default to the most nested value in the key (in this example will default to "P")
 );
+```
+
+Make sure to add all parameters to an arraylist for the getParameters method. You can easily do this using `Collections.addAll()`:
+```java
+Collections.addAll(array, param1, param2, param3 /*...*/)
 ```
 ### Registering the class
 After all these methods are implemented, you can register this class. You can do it wherever you want, but it is recommended to put it in the constructor.
