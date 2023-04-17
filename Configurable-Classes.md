@@ -33,8 +33,20 @@ The `ConfigurablePIDController` class extends WPILib PIDControllers, meaning the
 The `ConfigurableSparkPIDController` class takes in a SparkMaxPIDController, and will maintain its values automatically. You can continue to use the regular SparkMaxPIDController like you would normally after passing it into the configurable class.
 
 ## Making your own configurable class
-OxConfig provides an interface for creating a custom configurable class.
+OxConfig provides an interface for creating a custom configurable class. Check out [ConfigurablePIDController](https://github.com/FRCTeam3044/OxConfig/blob/main/src/main/java/me/nabdev/oxconfig/ConfigurablePIDController.java) for an example.
 
 ### Creating the class
+Simply create a normal class that implements the ConfigurableClass interface. Your IDE will auto fill the interface methods for you. You will need to impliment 4 methods:
+* ArrayList<ConfigurableClassParam<?>> getParameters();
+* String getKey();
+* String getPrettyName();
+* boolean isSimRealSpecific();
+
+```java
+public class ConfigurableClassExample implements ConfigurableClass {
+}
+
+```
+### Creating parameters
 
 ### Registering the class
