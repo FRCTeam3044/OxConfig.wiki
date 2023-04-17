@@ -37,16 +37,32 @@ OxConfig provides an interface for creating a custom configurable class. Check o
 
 ### Creating the class
 Simply create a normal class that implements the ConfigurableClass interface. Your IDE will auto fill the interface methods for you. You will need to impliment 4 methods:
-* ArrayList<ConfigurableClassParam<?>> getParameters();
-* String getKey();
-* String getPrettyName();
-* boolean isSimRealSpecific();
 
 ```java
 public class ConfigurableClassExample implements ConfigurableClass {
+    public ArrayList<ConfigurableClassParam<?>> getParameters(){}; // Arraylist of class params (will talk about later)
+    public String getKey(){}; // The key of this class (e.g. "motors/leftController")
+    public String getPrettyName(){}; // The display name of this class (e.g. "Left Controller")
+    public boolean isSimRealSpecific(){}; // Whether or not the class is different between sim and real.
 }
-
 ```
 ### Creating parameters
-
+ConfigurableClassParams are created like this:
+```java
+kpParam = new ConfigurableClassParam<Type>(
+myClass, // The class it belongs too, most of the time you should pass in "this"
+kp, // The default value of the parameter
+consumer, // Setter method of the parameter (e.g. controller::setP, exists because of things like SparkPIDControllers where you can't override the parameter directly. If you don't need a setter method and just want to use param.get(), pass in an empty callback (e.g. "t -> {}")
+key, // The key of the parameter. This will be put under the class's key itself (in this case it could be "motors/leftController/P"
+prettyName // Optional, the display name of the parameter. Will default to the most nested value in the key.
+);
+```
 ### Registering the class
+After all these methods are implemented, you can register this class. You can do it wherever you want, but it is recommended to put it in the constructor.
+
+```java
+public ConfigurableClassExample(){
+    OxConfig.registerConfigurableClass(this);
+}
+```
+> Note: Before calling register, make sure your getParameters function will return the arraylist will all parameters created. Register should be the last thing in your constructor.
