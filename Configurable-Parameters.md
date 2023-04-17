@@ -22,5 +22,5 @@ ConfigurableParameter<Double> speedLimit = new ConfigurableParameter<Double>(5, 
 
 //...
 // Usage
-speed = Math.min(speedLimit,get(), speed)
+speed = Math.min(speedLimit.get(), speed)
 ```
