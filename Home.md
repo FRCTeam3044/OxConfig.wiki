@@ -19,6 +19,9 @@ Once you create one of these parameters or classes, everything will be handled a
 ## Viewing and editing values
 Once OxConfig is in your project, it will generate a config.yml file. When you add any configurable parameters or configurable classes, the config file will populate with them. OxConfig is non-destructive, so there should be no cases where it deletes values automatically from the config file. You can edit the values in the config, and when reloadFromFile() is called or on program startup they will be loaded.
 
+## Modes
+OxConfig supports storing several values for the same parameter, to have different "modes" for the robot to run in. This is useful for having the robot be able to switch between competition, presentation, simulation, etc modes without code changes. To change the mode, you can change it in the yaml file and reload, or use AdvantageScope-3044. If you launch the robot in simulation, the mode will be in simulation, but it will not be saved to the config file. You can change it through AdvantageScope-3044 and the new mode will be changed in the config file if you do this.
+
 ## Reloading values
 
 OxConfig provides three ways to reload ConfigurableClasses/Parameters:
