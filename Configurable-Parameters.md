@@ -25,7 +25,7 @@ ConfigurableParameter<Double> speedLimit = new ConfigurableParameter<Double>(5, 
 speed = Math.min(speedLimit.get(), speed)
 ```
 
-## With a consumer
+### Example with a consumer
 ```java
 // Declaration
 ConfigurableParameter<Double> speedLimit = new ConfigurableParameter<Double>(5, "drive/speedLimit", this::setSpeedLimit);
