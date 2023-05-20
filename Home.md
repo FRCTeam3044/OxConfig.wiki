@@ -26,4 +26,4 @@ OxConfig provides three ways to reload ConfigurableClasses/Parameters:
 
 
 ### Handling comments
-Comments are handled automatically by OxConfig. Any comments in the yaml should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value. When the Tuner is used, comments will be placed there letting you know it was from the Tuner.
+Comments are handled automatically by OxConfig. Any comments in the yaml should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value.
