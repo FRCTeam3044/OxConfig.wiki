@@ -8,7 +8,9 @@ It works by using two major structures: Configurable Classes and Configurable Pa
 
 Configurable parameters have a type and YAML key associated with them. When the config file changes and it is reloaded, the parameters value will automatically change (no program restart needed! You don't even have to disable the robot.) They are registered and handled automatically, you just need to create them.
 
-Configurable Classes are similar, they represent a group of configurable parameters that can be easily tuned by the Tuner. You can make your own using our interfaces, or use some of our presets (WPI PID Controllers and SparkMaxPIDControllers).
+Configurable Classes are similar, they represent a group of configurable parameters that can be easily tuned by the Tuner. You can make your own using our interfaces, or use some of our samples which are stable.
+
+You can easily edit both of these live using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044) which makes it easy to tune your robot.
 
 To get started, check out [Configurable Classes](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Classes) and [Configurable Parameters](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Parameters). 
 
