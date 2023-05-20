@@ -30,5 +30,5 @@ OxConfig provides three ways to reload ConfigurableClasses/Parameters:
 * `OxConfig.reload()` Will reload all values from the YAML Mapping stored in memory. There aren't many cases where you should need this.
 
 
-### Handling comments
+## Handling comments
 Comments are handled automatically by OxConfig. Any comments in the yaml should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value.
