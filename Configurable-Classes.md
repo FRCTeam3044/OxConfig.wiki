@@ -8,7 +8,7 @@ OxConfig comes with four pre-made configurable classes for WPILib/RevLib (and ma
 * `ConfigurablePhoenixMotorPIDController` (for `BaseMotorController` from CTRE-Lib)
 * `ConfigurableTalonFXPIDController` (for `TalonFX` from CTRE-Lib)
 
-Feel free to suggest more classes to be built into OxConfig
+Feel free to suggest more classes to be built into OxConfig.
 ### Declaring pre-made controllers
 To declare a new `ConfigurablePIDController`, you can use the constructor as follows:
 ```java
