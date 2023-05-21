@@ -26,7 +26,7 @@ OxConfig supports storing several values for the same parameter, to have differe
 
 OxConfig provides three ways to reload ConfigurableClasses/Parameters:
 * `OxConfig.reloadFromDisk()` Will reload all values from the config.yml file.
-* Using the tuner (which will be linked here later) to live update
+* Using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044) to live update
 * `OxConfig.reload()` Will reload all values from the YAML Mapping stored in memory. There aren't many cases where you should need this.
 
 
