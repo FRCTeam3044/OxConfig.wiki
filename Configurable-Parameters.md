@@ -10,6 +10,7 @@ ConfigurableParameter<Type> = new ConfigurableParameter<Type>(defaultValue,
 key, /* The yaml key, supports nesting with / (e.g. "drive/rotation/maxSpeed") */
 consumer // (Optional) Setter method of the parameter (e.g. this::updateParam) */
 ```
+> Please avoid using commas (,) in the key name, it can cause issues over the NT interface.
 
 ## Using a configurable paramter
 To use a configurable parameter, simply call `param.get()`. This will retrieve the value of the parameter. This will **not** retrieve the latest value from the config file, only the value from the most recent reload. You will have to call reload manually or use the graphical editor (coming soon).
