@@ -13,7 +13,7 @@ Feel free to suggest more classes to be built into OxConfig.
 To declare a new `ConfigurablePIDController`, you can use the constructor as follows:
 ```java
 ConfigurablePIDController controller = new ConfigurablePIDController(kP, kI, kD, /* Default Values */
-key, /* Key of the controller itself (supports nesting with /, e.g. "drive/left") */)
+key /* Key of the controller itself (supports nesting with /, e.g. "drive/left") */)
 ```
 
 The `ConfigurableSparkPIDController`, `ConfigurablePhoenixMotorPIDController`, and `ConfigurableTalonFXPIDController` classes are similar:
