@@ -21,6 +21,8 @@ The `ConfigurableSparkPIDController`, `ConfigurablePhoenixMotorPIDController`, a
 ConfigurableSparkPIDController controller = new ConfigurableSparkPIDController(controller /* The SparkMaxPIDController (sparkmax.getPIDController())*/
 key, /* Key of the controller itself (supports nesting with /, e.g. "drive/left") */)
 ```
+> Please avoid using commas (,) in the key names, it can cause issues over the NT interface.
+
 Currently those three classes class doesn't support default values, they will all be 0. This may change in the future if I can find I good way of handling them.
 
 ### Using pre-made controllers
@@ -51,6 +53,7 @@ consumer, // (Optional) Setter method of the parameter (e.g. controller::setP, e
 key, // The key of the parameter. This will be put under the class's key itself (To be stored in "motors/leftController/P", you only have to pass in "P" here as the class key is "motors/leftController")
 );
 ```
+> Please avoid using commas (,) in the key names, it can cause issues over the NT interface.
 
 Make sure to add all parameters to an arraylist for the getParameters method. You can easily do this using `Collections.addAll()`:
 ```java
