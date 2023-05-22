@@ -14,7 +14,7 @@ You can easily edit both of these live using [AdvantageScope-3044](https://githu
 
 To get started, check out [Configurable Classes](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Classes) and [Configurable Parameters](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Parameters). 
 
-Once you create one of these parameters or classes, everything will be handled automatically, **except the NT4 interface**. If you want to use the tuner or config editor over networktables, you must call `AutoConfig.runNTInterface()` in `robotPeriodic`.
+Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`. This should be done at the **very end** of your robotInit method. If you want to use the tuner or config editor over networktables, you also must call `OxConfig.runNTInterface()` in `robotPeriodic`.
 
 ## Viewing and editing values
 Once OxConfig is in your project, it will generate a config.yml file. When you add any configurable parameters or configurable classes, the config file will populate with them. OxConfig is non-destructive, so there should be no cases where it deletes values automatically from the config file. You can edit the values in the config, and when reloadFromFile() is called or on program startup they will be loaded.
