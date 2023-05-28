@@ -14,13 +14,26 @@ You can easily edit both of these live using [AdvantageScope-3044](https://githu
 
 To get started, check out [Configurable Classes](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Classes) and [Configurable Parameters](https://github.com/FRCTeam3044/OxConfig/wiki/Configurable-Parameters). 
 
-Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`. This should be done at the **very end** of your robotInit method. If you want to use the tuner or config editor over networktables, you also must call `OxConfig.runNTInterface()` in `robotPeriodic`.
+**Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`.** This should be done at the **very end** of your robotInit method, after all configurable parameters and classes have been initialized. _(Note: To be tested: Creating Configurable Parameters/Classes after initialization might work if you manually call reload)_ If you want to use the tuner or config editor over networktables, you also must call `OxConfig.runNTInterface()` in `robotPeriodic`.
 
 ## Viewing and editing values
 Once OxConfig is in your project, it will generate a config.yml file. When you add any configurable parameters or configurable classes, the config file will populate with them. OxConfig is non-destructive, so there should be no cases where it deletes values automatically from the config file. You can edit the values in the config, and when reloadFromFile() is called or on program startup they will be loaded.
 
 ## Modes
 OxConfig supports storing several values for the same parameter, to have different "modes" for the robot to run in. This is useful for having the robot be able to switch between competition, presentation, simulation, etc modes without code changes. To change the mode, you can change it in the yaml file and reload, or use AdvantageScope-3044. If you launch the robot in simulation, the mode will be in simulation, but it will not be saved to the config file. You can change it through AdvantageScope-3044 and the new mode will be changed in the config file if you do this.
+
+OxConfig has four modes by default, Presentation, Testing, Competition, and Simulation, but you can specific your own list of modes if you'd like. Before calling `OxConfig.initialize()`, call `OxConfig.setModeList(modes...)`. Simulation will automatically be appended if not in the list already, and all modes will be converted to lowercase if not already.
+
+Example:
+```java
+@Override
+public void robotInit() {
+    // The rest of your robotInitCode
+    //...
+    OxConfig.setModeList("Mode 1", "Mode 2", "Mode 3");
+    OxConfig.initialize();
+}
+```
 
 ## Reloading values
 
