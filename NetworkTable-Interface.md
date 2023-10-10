@@ -4,6 +4,8 @@ When `OxConfig.runNTInterface()` is called in periodic, a root networktable entr
 
 
 ## Creating your own tuner/config editor
+### Reading from Params
+WIP
 ### Reading from Classes
 WIP
 ### Using the KeySetters
