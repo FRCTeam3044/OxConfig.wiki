@@ -1,5 +1,7 @@
 # Welcome to the OxConfig wiki!
 
+#### These are docs for v1.0.4-SNAPSHOT. If you need docs for the beta, Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11
+
 OxConfig is a modular and flexible utility for automatically setting up a YAML based config file and tuning over networktables.
 
 It works by using two major structures: Configurable Classes and Configurable Parameters. 
