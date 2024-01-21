@@ -5,8 +5,8 @@ OxConfig comes with four pre-made configurable classes for WPILib/RevLib (and ma
 
 * `ConfigurablePIDController` (for `PIDController` from WPILib)
 * `ConfigurableSparkPIDController` (for `SparkMaxPIDController` from RevLib)
-* `ConfigurablePhoenixMotorPIDController` (for `BaseMotorController` from CTRE-Lib)
-* `ConfigurableTalonFXPIDController` (for `TalonFX` from CTRE-Lib)
+* `ConfigurablePhoenixMotorPIDController` (for `BaseMotorController` from CTRE-Lib.  Needs some TLC so good luck if you're running this.)
+* `ConfigurableTalonFXPIDController` (for `TalonSRX` from CTRE-Lib. Needs some TLC so good luck if you're running this.)
 
 Feel free to suggest more classes to be built into OxConfig.
 ### Declaring pre-made controllers
@@ -28,7 +28,7 @@ Currently those three classes class doesn't support default values, they will al
 ### Using pre-made controllers
 The `ConfigurablePIDController` class extends WPILib PIDControllers, meaning they work functionally the same way. You can call `.calculate()` or whatever other methods you may need. Note it is not recommended to call setP, I, or D functions as it could mess with OxConfig. 
 
-The `ConfigurableSparkPIDController` class takes in a SparkMaxPIDController, and will maintain its values automatically. You can continue to use the regular SparkMaxPIDController like you would normally after passing it into the configurable class.
+The `ConfigurableSparkPIDController` class takes in a SparkMaxPIDController, and will maintain its values automatically. You can continue to use the regular SparkMaxPIDController like you would normally after passing it into the configurable class. If you would like default values, call setP(), setI(), etc on the pid controller ***BEFORE*** creating this class.
 
 ## Making your own configurable class
 OxConfig provides an interface for creating a custom configurable class. Check out [ConfigurablePIDController](https://github.com/FRCTeam3044/OxConfig/blob/main/src/main/java/me/nabdev/oxconfig/ConfigurablePIDController.java) for an example.
