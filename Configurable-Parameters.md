@@ -1,4 +1,4 @@
-Configurable Parameters are parameters that are linked to keys in the config.yml file. You can edit them either by editing the config.yml file directly and reloading, or using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044).
+Configurable Parameters are parameters that are linked to keys in the config.json file. You can edit them either by editing the config.json file directly and reloading, or using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044).
 
 If you have a group of configurable parameters, consider a [Configurable Class](Configurable-Classes.md) instead.
 
@@ -8,7 +8,7 @@ Configurable params are created like this:
 
 ```java
 ConfigurableParameter<Type> = new ConfigurableParameter<Type>(defaultValue,
-key, /* The yaml key, supports nesting with / (e.g. "drive/rotation/maxSpeed") */
+key, /* The json key */
 consumer // (Optional) Setter method of the parameter (e.g. this::updateParam) */
 ```
 

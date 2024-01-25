@@ -1,14 +1,12 @@
 # Welcome to the OxConfig wiki!
 
-#### These are docs for v1.0.4-SNAPSHOT. If you need docs for the beta (older version, v0.0.11), Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11
-
-OxConfig is a modular and flexible utility for automatically setting up a YAML based config file and tuning over networktables.
+OxConfig is a modular and flexible utility for automatically setting up a JSON based config file and tuning over networktables.
 
 It works by using two major structures: Configurable Classes and Configurable Parameters. 
 
-Configurable parameters have a type and YAML key associated with them. When the config file changes and it is reloaded, the parameters value will automatically change (no program restart needed! You don't even have to disable the robot.) They are registered and handled automatically, you just need to create them.
+Configurable parameters have a type and JSON key associated with them. When the config file changes and it is reloaded, the parameters value will automatically change (no program restart needed! You don't even have to disable the robot.) They are registered and handled automatically, you just need to create them.
 
-Configurable Classes are similar, they represent a group of configurable parameters that can be easily tuned by the Tuner. You can make your own using our interfaces, or use some of our samples which are stable.
+Configurable Classes are similar, they represent a group of configurable parameters that can be easily tuned by the Tuner. You can make your own using our interfaces, or use some of our  (for Spark Max or Talon PID controllers) which are stable.
 
 You can easily edit both of these live using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044) which makes it easy to tune your robot.
 
@@ -18,31 +16,40 @@ After reading this page, check out [Configurable Classes](Configurable-Classes.m
 
 ## OxConfig Configuration
 
-OxConfig has several methods that can be called before `OxConfig.initialize()` to change its behavior.
+OxConfig has several methods that can be called before `OxConfig.initialize()` to change its behavior. They all have default values, so you only need to call them if you want to change them.
 ```java
 OxConfig.setLoggingMode(LoggingMode.Info);
 OxConfig.setEditMode(EditMode.Locked);
-OxConfig.setFastMode(FastMode.Fast);
+OxConfig.setEnsureMode(EnsureMode.Always);
 OxConfig.setModeList("Mode 1", "Mode 2", "Mode 3" /* ... */);
+OxConfig.enableProfiling();
+OxConfig.enableMinifyJSON();
 OxConfig.initialize();
 ```
 To learn more about any of them, check out [Configuration](Configuration.md).
 
 ## Viewing and editing values
-Once OxConfig is in your project, it will generate a config.yml file. When you add any configurable parameters or configurable classes, the config file will populate with them. OxConfig is non-destructive, so there should be no cases where it deletes values automatically from the config file. You can edit the values in the config, and when reloadFromFile() is called or on program startup they will be loaded.
+Once OxConfig is in your project, it will generate a config.json file. When you add any configurable parameters or configurable classes, the config file will populate with them. OxConfig is non-destructive, so there should be no cases where it deletes values automatically from the config file. You can edit the values in the config, and when reloadFromFile() is called or on program startup they will be loaded.
 
 ## Modes
-OxConfig supports storing several values for the same parameter, to have different "modes" for the robot to run in. This is useful for having the robot be able to switch between competition, presentation, simulation, etc modes without code changes. To change the mode, you can change it in the yaml file and reload, or use AdvantageScope-3044. If you launch the robot in simulation, the mode will be in simulation, but it will not be saved to the config file. You can change it through AdvantageScope-3044 and the new mode will be changed in the config file if you do this.
+OxConfig supports storing several values for the same parameter, to have different "modes" for the robot to run in. This is useful for having the robot be able to switch between competition, presentation, simulation, etc modes without code changes. To change the mode, you can change it in the json file and reload, or use AdvantageScope-3044. 
 
-OxConfig has four modes by default, Presentation, Testing, Competition, and Simulation, but you can specific your own list of modes if you'd like. Check out [Configuration](Configuration.md#modes) for info on how to do this
+If you launch the robot in simulation, the mode will be in simulation, but it will not be saved to the config file. You can change it through AdvantageScope-3044 and the new mode will be changed in the config file if you do this.
+
+You can change modes programatically by calling `OxConfig.modeSelector.setMode(newMode)`. It will not be saved to the config file if you do this, and will be overwritten the next time you reload from disk, change the mode manually, or relaunch robot code. An example use case would be a different set of values for autonomous and teleop.
+
+OxConfig has four modes by default, Presentation, Testing, Competition, and Simulation, but you can specify your own list of modes if you'd like. Check out [Configuration](Configuration.md#modes) for info on how to do .
 
 ## Reloading values
 
 OxConfig provides three ways to reload ConfigurableClasses/Parameters:
-* `OxConfig.reloadFromDisk()` Will reload all values from the config.yml file.
+* `OxConfig.reloadFromDisk()` Will reload all values from the config.json file.
 * Using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044) to live update
-* `OxConfig.reload()` Will reload all values from the YAML Mapping stored in memory. There aren't many cases where you should need this.
+* `OxConfig.reload()` Will reload all values from the JSON Mapping stored in memory. There aren't many cases where you should need this.
 
 
 ## Handling comments
-Comments are handled automatically by OxConfig. Any comments in the yaml should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value.
+Comments are handled automatically by OxConfig. Any comments in the json should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value.
+
+
+*These are docs for v1.2.1-SNAPSHOT. If you need docs for the beta (older version, v0.0.11), Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11*

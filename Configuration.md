@@ -4,83 +4,105 @@ To use any of these, call the corresponding method before OxConfig.initialize() 
 ```java
 OxConfig.setLoggingMode(LoggingMode.Info);
 OxConfig.setEditMode(EditMode.Locked);
-OxConfig.setFastMode(FastMode.FastStartup);
+OxConfig.setEnsureMode(EnsureMode.Safe);
 OxConfig.setModeList("Mode 1", "Mode 2", "Mode 3" /* ... */);
 OxConfig.initialize();
 ```
 
-# EditMode
+## EditMode
 
-## Unrestricted
+### Unrestricted
 (Default)
 Allows editng via the NT interface and using reloadFromDisk().
 ```java
 OxConfig.setEditMode(EditMode.Unrestricted);
 ```
 
-## FileOnly
+### FileOnly
 If you do not plan to use Advantagescope-3044, this will disable the NT interface entirely.
 ```java
 OxConfig.setEditMode(EditMode.FileOnly);
 ```
-## Locked
+### Locked
 Intended for use during competition. Disables the NT interface and blocks all calls to `reloadFromDisk()`.
 ```java
 OxConfig.setEditMode(EditMode.Locked);
 ```
 
-# FastMode
+## EnsureMode
 
-Fast mode helps speed up OxConfig at the cost of saftey.
+Ensure mode changes the behavior of ensuring keys. Depending on your configuration, it can make OxConfig more resistent to damages in the file, but slower.
 
-## Safe 
+### Startup
 (Default)
-The safest, yet slowest mode available. Always checks all keys exist and fills their default value in if not.
-```java
-OxConfig.setFastMode(FastMode.Safe); // Not required since Safe is default
-```
-## Fast
 While considered generally safe, it is not recommended if you plan to edit the file directly. Skips ensure checks at runtime, but not startup.
 ```java
-OxConfig.setFastMode(FastMode.Fast);
+OxConfig.setEnsureMode(EnsureMode.Startup); // Not required since Startup is default
+```
+### Always
+Always ensures keys exist, making it resistent to damages in the file at the cost of speed.
+```java
+OxConfig.setFastMode(EnsureMode.Always);
 ```
 
-## FastStartup 
+### Never
 (**NOT RECOMMENDED**)
 Skips all ensure checks entirely, including at startup. If you add a new parameter/class while this mode is enabled, it will not be added to the config file properly and issues will occur.
 ```java
-OxConfig.setFastMode(FastMode.FastStartup);
+OxConfig.setEnsureMode(EnsureMode.Never);
 ```
 
 
-# Modes
+## Modes
 ```java
 OxConfig.setModeList(modes...)
 ``` 
 
 Supply a list of modes you want to use with OxConfig. Simulation will automatically be appended if not in the list already, and all modes will be converted to lowercase if not already.
 
-# LoggingMode
+## LoggingMode
 
-## None
+### None
 (Not recommended)
 OxConfig will be silent (even for errors).
 ```java
 OxConfig.setLoggingMode(LoggingMode.None);
 ```
-## Errors
+### Errors
 Only log errors.
 ```java
 OxConfig.setLoggingMode(LoggingMode.Errors);
 ```
-## Warnings
+### Warnings
 (Default)
 Log errors and warnings.
 ```java
 OxConfig.setLoggingMode(LoggingMode.Warnings);
 ```
-## Info
+### Info
 Log everything from OxConfig. Primarily used for debugging.
 ```java
 OxConfig.setLoggingMode(LoggingMode.Info);
+```
+
+
+## Minfication
+Minify the json files so there is no unneccesary indentation 
+```java
+OxConfig.enableMinifyJSON();
+```
+
+
+## Profiling
+Enable profiling (timing certain actions, in miliseconds.)
+
+### Use NT
+Sends Profiling data to /OxConfig/Profiling
+```java
+OxConfig.enableProfiling(true)
+```
+### Use Console
+Displays profiling via `System.out.println()`
+```java
+OxConfig.enableProfiling(false)
 ```
