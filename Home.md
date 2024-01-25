@@ -14,6 +14,11 @@ After reading this page, check out [Configurable Classes](Configurable-Classes.m
 
 **Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`.** This should be done at the **very end** of your robotInit method, after all configurable parameters and classes have been initialized. _(Note: To be tested: Creating Configurable Parameters/Classes after initialization might work if you manually call reload)_ 
 
+## Initial setup
+After installing into your robot project, you must create a file called config.json in the deploy folder (src/main/deploy). It needs to contain `{}`. 
+
+<u>***THIS WILL NOT WORK ON FIRST DEPLOY TO A RIO!***</u> You will need to ssh to the rio (or use sftp/winscp) and grant write permissions to all users in /home/lvuser/deploy/config.json. You can do this with `chmod 666 config.json` if you are using ssh.
+
 ## OxConfig Configuration
 
 OxConfig has several methods that can be called before `OxConfig.initialize()` to change its behavior. They all have default values, so you only need to call them if you want to change them.
