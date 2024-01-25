@@ -12,7 +12,7 @@ You can easily edit both of these live using [AdvantageScope-3044](https://githu
 
 After reading this page, check out [Configurable Classes](Configurable-Classes.md) and [Configurable Parameters](Configurable-Parameters.md). 
 
-**Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`.** This should be done at the **very end** of your robotInit method, after all configurable parameters and classes have been initialized. _(Note: To be tested: Creating Configurable Parameters/Classes after initialization might work if you manually call reload)_ 
+**Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`.** This should be done at the **very end** of your robotInit method, after all configurable parameters and classes have been initialized. 
 
 ## Initial setup
 After installing into your robot project, you must create a file called config.json in the deploy folder (src/main/deploy). It needs to contain `{}`. 
