@@ -14,6 +14,24 @@ After reading this page, check out [Configurable Classes](Configurable-Classes.m
 
 **Once you create all of your parameters or classes, you need to call `OxConfig.initialize()`.** This should be done at the **very end** of your robotInit method, after all configurable parameters and classes have been initialized. 
 
+## Installation
+
+You will need to add the Github packages maven repository to the repositories
+section in `build.gradle`
+
+```gradle
+maven {
+    url = uri("https://maven.pkg.github.com/FRCTeam3044/OxConfig")
+    credentials {
+            username = "Mechanical-Advantage-Bot"
+            password = "\u0067\u0068\u0070\u005f\u006e\u0056\u0051\u006a\u0055\u004f\u004c\u0061\u0079\u0066\u006e\u0078\u006e\u0037\u0051\u0049\u0054\u0042\u0032\u004c\u004a\u006d\u0055\u0070\u0073\u0031\u006d\u0037\u004c\u005a\u0030\u0076\u0062\u0070\u0063\u0051"
+    }
+}
+```
+
+After adding the repo, add the following to dependencies in your build.grade:
+`implementation 'me.nabdev.oxconfig:oxconfig-wpi:1.2.3-SNAPSHOT'`
+
 ## Initial setup
 After installing into your robot project, you must create a file called config.json in the deploy folder (src/main/deploy). It needs to contain `{}`. 
 
@@ -57,4 +75,4 @@ OxConfig provides three ways to reload ConfigurableClasses/Parameters:
 Comments are handled automatically by OxConfig. Any comments in the json should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value.
 
 
-*These are docs for v1.2.2-SNAPSHOT. If you need docs for the beta (older version, v0.0.11), Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11*
+*These are docs for v1.2.3-SNAPSHOT. If you need docs for the beta (older version, v0.0.11), Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11*
