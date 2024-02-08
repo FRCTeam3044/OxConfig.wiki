@@ -30,7 +30,7 @@ maven {
 ```
 
 After adding the repo, add the following to dependencies in your build.grade:
-`implementation 'me.nabdev.oxconfig:oxconfig-wpi:1.2.3-SNAPSHOT'`
+`implementation 'me.nabdev.oxconfig:oxconfig-wpi:1.2.4-SNAPSHOT'`
 
 ## Initial setup
 After installing into your robot project, you must create a file called config.json in the deploy folder (src/main/deploy). It needs to contain `{}`. 
