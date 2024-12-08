@@ -8,7 +8,7 @@ Configurable parameters have a type and JSON key associated with them. When the 
 
 Configurable Classes are similar, they represent a group of configurable parameters that can be easily tuned by the Tuner. You can make your own using our interfaces, or use some of our  (for Spark Max or Talon PID controllers) which are stable.
 
-You can easily edit both of these live using [AdvantageScope-3044](https://github.com/FRCTeam3044/AdvantageScope-3044) which makes it easy to tune your robot.
+You can easily edit both of these live using [Shrinkwrap](https://github.com/nab138/shrinkwrap) which makes it easy to tune your robot.
 
 After reading this page, check out [Configurable Classes](Configurable-Classes.md) and [Configurable Parameters](Configurable-Parameters.md). 
 
@@ -30,7 +30,7 @@ maven {
 ```
 
 After adding the repo, add the following to dependencies in your build.grade:
-`implementation 'me.nabdev.oxconfig:oxconfig-wpi:1.2.4-SNAPSHOT'`
+`implementation 'me.nabdev.oxconfig:oxconfig-wpi:1.2.6'`
 
 ## Initial setup
 After installing into your robot project, you must create a file called config.json in the deploy folder (src/main/deploy). It needs to contain `{}`. 
@@ -75,4 +75,4 @@ OxConfig provides three ways to reload ConfigurableClasses/Parameters:
 Comments are handled automatically by OxConfig. Any comments in the json should remain even after auto-generation. Auto-generated fields will have an "Auto-generated" comment letting you know it hasn't been configured yet and is at its default value.
 
 
-*These are docs for v1.2.3-SNAPSHOT. If you need docs for the beta (older version, v0.0.11), Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11*
+*These are docs for v1.2.6. If you need docs for the beta (older version, v0.0.11), Unfortunately github doesn't host wiki branches so to view documentation for this version you will need to clone https://github.com/FRCTeam3044/OxConfig.wiki.git on branch b0.0.11*
