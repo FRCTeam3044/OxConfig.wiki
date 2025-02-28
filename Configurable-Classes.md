@@ -57,9 +57,9 @@ key, // The key of the parameter. This will be put under the class's key itself 
 ```
 > Please avoid using commas (,) in the key names, it can cause issues over the NT interface.
 
-Make sure to add all parameters to an arraylist for the getParameters method. You can easily do this using `Collections.addAll()`:
+Make sure to add all parameters to a list for the getParameters method. You can easily do this using `List.of()`:
 ```java
-Collections.addAll(array, param1, param2, param3 /*...*/)
+List.of(param1, param2, param3 /*...*/)
 ```
 ### Registering the class
 After all these methods are implemented, you can register this class. You can do it wherever you want, but it is recommended to put it in the constructor.
@@ -69,4 +69,4 @@ public ConfigurableClassExample(){
     OxConfig.registerConfigurableClass(this);
 }
 ```
-> Note: Before calling register, make sure your getParameters function will return the arraylist will all parameters created. Register should be the last thing in your constructor.
+> Note: Before calling register, make sure your getParameters function will return the list will all parameters created. Register should be the last thing in your constructor.
